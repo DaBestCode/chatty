@@ -1,17 +1,20 @@
 import express from "express";
+import {
+  login,
+  signup,
+  logout,
+  updateProfile,
+} from "../controllers/auth.controller.js";
+import { protectRoute } from "../middleware/auth.middleware.js";
 
 const authRouter = express.Router();
 
-authRouter.post("/signup", (req, res) => {
-  res.send("Signup route");
-});
+authRouter.post("/signup", signup);
 
-authRouter.post("/login", (req, res) => {
-  res.send("Login route");
-});
+authRouter.post("/login", login);
 
-authRouter.post("/logout", (req, res) => {
-  res.send("Logout route");
-});
+authRouter.post("/logout", logout);
+
+authRouter.put("/update-profile", protectRoute, updateProfile);
 
 export default authRouter;
